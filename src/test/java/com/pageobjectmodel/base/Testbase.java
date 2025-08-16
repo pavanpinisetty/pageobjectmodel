@@ -3,6 +3,7 @@ package com.pageobjectmodel.base;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.IOException;
+import java.time.Duration;
 import java.util.Properties;
 
 import org.openqa.selenium.WebDriver;
@@ -78,7 +79,7 @@ else if(Config.getProperty("browser").equals("edge")) {
      		driver.get(Config.getProperty("testsiteurl"));
      		
      		driver.manage().window().maximize();
-     		driver.manage().timeouts().getImplicitWaitTimeout();
+     		driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
     	}
     		
     }
